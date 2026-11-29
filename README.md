@@ -6,10 +6,9 @@ Manage [NetBird](https://netbird.io) access policies as code with [Alchemy](http
 > Early. Nothing is published to npm, and the API can still change. Tagged releases
 > can be [installed as tarballs](docs/RELEASING.md#install-a-release).
 
-| Package                                                      | Contents                                                                        |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| [`@alchemy.run/netbird`](packages/alchemy-netbird/README.md) | Alchemy resource for NetBird access policies                                    |
-| [`@distilled.cloud/netbird`](packages/netbird/README.md)     | Effect client for the NetBird API, generated from NetBird's OpenAPI description |
+| Package                                                      | Contents                                                                    |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| [`@alchemy.run/netbird`](packages/alchemy-netbird/README.md) | Alchemy resource for NetBird access policies, on the official distilled SDK |
 
 ## Example
 
@@ -49,7 +48,7 @@ pnpm typecheck && pnpm lint && pnpm format:check && pnpm test
 
 `pnpm test` runs offline. `pnpm test:server` runs the provider's lifecycle tests against a
 throwaway NetBird server in Podman; see [docs/TESTING.md](docs/TESTING.md).
-[docs/DESIGN.md](docs/DESIGN.md) explains how both packages are built.
+[docs/DESIGN.md](docs/DESIGN.md) explains how the provider is built.
 
 ## License
 

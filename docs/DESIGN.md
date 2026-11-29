@@ -1,56 +1,46 @@
 # Design
 
-This document explains how the SDK and the provider are built and why. The package READMEs
-describe how to use them: [`@distilled.cloud/netbird`](../packages/netbird/README.md) and
-[`@alchemy.run/netbird`](../packages/alchemy-netbird/README.md).
+This document explains how the provider is built and why. The package README describes how to use
+it: [`@alchemy.run/netbird`](../packages/alchemy-netbird/README.md).
 
-The repository follows the layout of `sudokvn/alchemy-proxmox`: an SDK in distilled's style and an
-Alchemy provider that calls only that SDK, as Alchemy's own providers do.
+The repository follows the layout of `sudokvn/alchemy-proxmox`: an Alchemy provider that calls
+only the official distilled SDK, as Alchemy's own providers do.
 
 ## Toolchain and packaging
 
-Node 24, TypeScript 7, Effect 4.0.5, vitest and pnpm 12.15.0. Dependencies are pinned exactly:
-`@distilled.cloud/core` 1.0.0-rc.17 and `alchemy` 2.0.0-beta.84, the versions Alchemy beta.84
-itself uses. Inside the repository, both packages export their TypeScript sources; `prepack`
-compiles them into `lib/`, and `publishConfig.exports` points the packed packages there.
+Node 24, TypeScript 7, Effect 4.2.1, vitest and pnpm 12.15.0. Dependencies are pinned exactly:
+`@distilled.cloud/netbird` 1.0.0-rc.24 (the official published SDK, which brings
+`@distilled.cloud/core` 1.0.0-rc.24), `alchemy` 2.0.0-beta.88 and, for the server tests,
+`@alchemy.run/test` 2.0.0-beta.88. The peer dependency on `effect` is `~4.2.0`, the range that
+Alchemy and the SDK declare. Inside the repository, the package exports its TypeScript sources;
+`prepack` compiles them into `lib/`, and `publishConfig.exports` points the packed package there.
 
 pnpm refuses tarball sources in dependencies of dependencies, so the provider declares the SDK,
-`alchemy` and `effect` as peer dependencies, and a project lists both tarballs. One copy of Alchemy
-and Effect in a project keeps the service keys of the provider and the stack identical.
+`alchemy` and `effect` as peer dependencies, and a project installs the tarball together with
+`@distilled.cloud/netbird` from npm. One copy of Alchemy and Effect in a project keeps the
+service keys of the provider and the stack identical.
 
 ## The SDK
 
-**Source.** NetBird publishes its management API as one OpenAPI 3.1 file in its repository,
-`shared/management/http/api/openapi.yml`, under the BSD 3-Clause License. Its `info.version` is
-always `0.0.1`, so the SDK is pinned to a NetBird release tag instead. `scripts/fetch-specs.ts`
-resolves the tag to a commit, downloads the file at that commit, checks that it is an OpenAPI
-document and records the tag, commit and SHA-256 in `specs/source.json`. The file is committed;
-`scripts/convert.ts` refuses to run when its checksum differs.
+The provider builds on the published
+[`@distilled.cloud/netbird`](https://www.npmjs.com/package/@distilled.cloud/netbird) SDK, which
+distilled generates from NetBird's OpenAPI description. The SDK speaks token-authenticated JSON
+REST without a response envelope: the token is a `Redacted` personal access token sent as
+`Authorization: Token <token>`, the base URL defaults to NetBird Cloud and must be an HTTPS
+origin without a path, and typed error classes are matched by status. Where NetBird's description
+and its servers disagree, the SDK corrects the model: rule `sources` and `destinations` come back
+as `null` when a rule uses a single peer, as do `source_posture_checks` on self-hosted servers
+and group `peers` and `resources`. Secrets the description does not mark, such as personal access
+tokens, are returned as `Redacted` values.
 
-**Generation.** The published `@distilled.cloud/core` contains distilled's OpenAPI converter and
-code generator. `scripts/convert.ts` converts the file into a Smithy model and applies the patches;
-`scripts/generate.ts` compiles the model into `src/services/`. Both follow distilled's Coolify
-package, another token-authenticated JSON API without an envelope. Operation names come from the
-converter: NetBird names only 54 of its 231 operations, and the converter names the rest from
-method and path (`getPolicy`, `listPeers`).
+The SDK's own credential layers, `fromApiToken` and `CredentialsFromEnv`, check the token and the
+URL when the layer is built and fail with a `ConfigError`. The provider re-exports them as
+`NetBird.Credentials`, but `providers()` uses its own layer, which resolves the Alchemy login on
+first use. Building the providers therefore never needs a configured login.
 
-**Patches.** NetBird's description and its servers disagree in places. The patches correct the
-model and record the evidence:
-
-- Lists that come back as `null`: rule `sources` and `destinations` when a rule uses a single peer,
-  `source_posture_checks` on self-hosted servers, and group `peers` and `resources`. They were found
-  by decoding real responses with distilled's strict response validation: a read-only export of a
-  NetBird Cloud account and the operations of a self-hosted 0.82.0 server.
-- Credentials the description does not mark as secret: personal access tokens, setup keys, proxy,
-  invite and SCIM tokens, and some integration keys. The SDK returns them as `Redacted` values.
-
-Patches target the shape names the converter gives before it renames operations, as distilled
-requires.
-
-**Hand-written parts**, as in every distilled package: `credentials.ts` (the token as a
-`Redacted` value, the base URL with NetBird Cloud as default, and a check that the URL is an HTTPS
-origin), `protocol.ts` (`Authorization: Token <token>` and the error mapping), `errors.ts`,
-`traits.ts` and `retry.ts`.
+The provider imports the generated operations from `@distilled.cloud/netbird/netbird`, and the
+`Credentials` and `Retry` modules from `@distilled.cloud/netbird/Credentials` and
+`@distilled.cloud/netbird/Retry`.
 
 ## The provider
 

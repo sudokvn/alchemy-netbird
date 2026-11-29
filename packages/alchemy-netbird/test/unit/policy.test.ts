@@ -2,7 +2,7 @@
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import { describe, expect, it } from "vitest";
-import type { Policy as ApiPolicy } from "@distilled.cloud/netbird";
+import type { Policy as ApiPolicy } from "@distilled.cloud/netbird/netbird";
 import {
   desiredState,
   observe,

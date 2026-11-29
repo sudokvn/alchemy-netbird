@@ -11,9 +11,7 @@
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "specs:fetch": "pnpm --filter @distilled.cloud/netbird specs:fetch",
-    "generate": "pnpm --filter @distilled.cloud/netbird generate && pnpm format",
-    "release:pack": "rm -rf release && pnpm -r pack --pack-destination release"
+    "release:pack": "rm -rf release && pnpm --filter @alchemy.run/netbird pack --pack-destination release"
   },
   "devDependencies": {
     "@types/node": "26.6.5",

@@ -1,4 +1,5 @@
-import * as NetBird from "@distilled.cloud/netbird";
+import * as NetBird from "@distilled.cloud/netbird/netbird";
+import * as Retry from "@distilled.cloud/netbird/Retry";
 import { Unowned } from "alchemy/AdoptPolicy";
 import { deepEqual, isResolved } from "alchemy/Diff";
 import * as Provider from "alchemy/Provider";
@@ -475,9 +476,7 @@ export const PolicyProvider = () =>
       if (Option.isNone(live)) {
         // A create is never repeated: if NetBird stored it before a connection failed, a retry
         // would add a second policy with the same name.
-        const created = yield* NetBird.createPolicy(toRequest(news, endpoints)).pipe(
-          NetBird.Retry.none,
-        );
+        const created = yield* NetBird.createPolicy(toRequest(news, endpoints)).pipe(Retry.none);
         return yield* verify(fqn, created, desired, directory);
       }
       const current = observe(live.value, directory.peerNames);

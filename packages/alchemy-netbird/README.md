@@ -1,7 +1,7 @@
 # @alchemy.run/netbird
 
-Alchemy resources for [NetBird](https://netbird.io), built on the
-[`@distilled.cloud/netbird`](../netbird/README.md) SDK.
+Alchemy resources for [NetBird](https://netbird.io), built on the published
+[`@distilled.cloud/netbird`](https://www.npmjs.com/package/@distilled.cloud/netbird) SDK.
 
 > [!WARNING]
 > Not published to npm, and the API can still change. The repository README explains how to
@@ -11,8 +11,9 @@ Alchemy resources for [NetBird](https://netbird.io), built on the
 or single peers, referenced by name. Groups, peers, networks and every other NetBird setting stay
 as they are: the provider only reads them to look up IDs.
 
-Requires `alchemy` 2.0.0-beta.84, Effect 4.0.5 and Node 24. Tested with self-hosted NetBird
-0.82.0; read-only plans also ran against NetBird Cloud.
+Requires `alchemy` 2.0.0-beta.88, `@distilled.cloud/netbird` 1.0.0-rc.24, Effect 4.2 and Node 24.
+The server tests run against self-hosted NetBird 0.82.0. Earlier releases also ran read-only
+plans against NetBird Cloud.
 
 ## Example
 

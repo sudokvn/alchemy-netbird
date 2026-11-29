@@ -6,7 +6,5 @@ release/
 # Copied from the repository root when a package is packed.
 packages/*/LICENSE
 packages/*/NOTICE
-# Written by `pnpm --filter @distilled.cloud/netbird convert`; never committed.
-packages/netbird/.generated-specs/
 # Local notes and scratch files.
 .local/

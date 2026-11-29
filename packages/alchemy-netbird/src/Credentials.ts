@@ -2,7 +2,7 @@ import {
   Credentials,
   DEFAULT_API_BASE_URL,
   normalizeApiBaseUrl,
-} from "@distilled.cloud/netbird/credentials";
+} from "@distilled.cloud/netbird/Credentials";
 import {
   deferUntilFirstUse,
   orDieCredentialsUnavailable,
@@ -20,7 +20,7 @@ export {
   Credentials,
   CredentialsFromEnv,
   fromApiToken,
-} from "@distilled.cloud/netbird/credentials";
+} from "@distilled.cloud/netbird/Credentials";
 
 /**
  * The SDK's `Credentials` from the Alchemy login: `NETBIRD_API_TOKEN` and `NETBIRD_API_URL` when

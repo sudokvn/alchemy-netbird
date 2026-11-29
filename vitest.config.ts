@@ -4,9 +4,6 @@ import { defineConfig } from "vitest/config";
 // vitest.server.config.ts.
 export default defineConfig({
   test: {
-    include: [
-      "packages/netbird/test/**/*.test.ts",
-      "packages/alchemy-netbird/test/unit/**/*.test.ts",
-    ],
+    include: ["packages/alchemy-netbird/test/unit/**/*.test.ts"],
   },
 });

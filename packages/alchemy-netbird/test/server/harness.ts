@@ -1,9 +1,9 @@
 // Drives the real Alchemy plan and apply against the throwaway test server, with in-memory state.
-import type * as Sdk from "@distilled.cloud/netbird";
-import { fromApiToken } from "@distilled.cloud/netbird/credentials";
+import type * as Sdk from "@distilled.cloud/netbird/netbird";
+import { fromApiToken } from "@distilled.cloud/netbird/Credentials";
 import * as Provider from "alchemy/Provider";
 import * as State from "alchemy/State";
-import * as Core from "alchemy/Test/Core";
+import * as Core from "@alchemy.run/test/Core";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -82,6 +82,8 @@ function recordingProviders(writes: string[]) {
     Layer.provide(NetBird.PolicyProvider()),
     Layer.provideMerge(fromApiToken({ apiToken: Redacted.make(token), apiBaseUrl: url })),
     Layer.provideMerge(recordingHttp),
+    // The SDK checks the URL when it builds the layer; the test server's URL is always valid.
+    Layer.orDie,
   );
 }
 

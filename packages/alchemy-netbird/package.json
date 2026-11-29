@@ -1,6 +1,6 @@
 {
   "name": "@alchemy.run/netbird",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Alchemy resources for NetBird access policies",
   "license": "Apache-2.0",
@@ -30,15 +30,16 @@
     "prepack": "pnpm build && cp ../../LICENSE ../../NOTICE ."
   },
   "devDependencies": {
-    "@distilled.cloud/netbird": "workspace:*",
-    "@effect/platform-node": "4.0.5",
-    "alchemy": "2.0.0-beta.84",
-    "effect": "4.0.5"
+    "@alchemy.run/test": "2.0.0-beta.88",
+    "@distilled.cloud/netbird": "1.0.0-rc.24",
+    "@effect/platform-node": "4.2.1",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.1"
   },
   "peerDependencies": {
-    "@distilled.cloud/netbird": "0.1.1",
-    "alchemy": "2.0.0-beta.84",
-    "effect": "^4.0.5"
+    "@distilled.cloud/netbird": "1.0.0-rc.24",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "~4.2.0"
   },
   "alchemy": {
     "contributes": [

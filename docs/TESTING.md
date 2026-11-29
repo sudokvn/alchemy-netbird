@@ -1,9 +1,8 @@
 # Testing
 
-`pnpm test` runs the offline tests: the SDK's hand-written credentials, and the pure parts of the
-Policy resource (reading NetBird responses, building requests and checking declarations). Like
-distilled's own SDKs, the generated operations have no tests of their own; the server tests use
-them.
+`pnpm test` runs the offline tests: the pure parts of the Policy resource (reading NetBird
+responses, building requests and checking declarations). Like distilled's own SDKs, the generated
+operations have no tests of their own; the server tests use them.
 
 `pnpm test:server` runs the Policy resource through the real Alchemy plan and apply against a
 NetBird server that exists only for the run. It never contacts a real NetBird account.
